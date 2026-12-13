@@ -150,3 +150,28 @@ header > div:last-child { flex: 1; }
 .about { margin-top: 18px; }
 .about p { margin: 0 0 12px; }
 @media (max-width: 700px) { header { flex-wrap: wrap; } }
+
+/* ---------- Engineering blueprint background ---------- */
+:root {
+  --bg: light-dark(#f7f9fc, #0c2340);
+  --ink: light-dark(#14202e, #e9f1fb);
+  --muted: light-dark(#5a6878, #a9bdd6);
+  --line: light-dark(#d5dfeb, #2b4a70);
+  --link: light-dark(#1557b0, #8cc4ff);
+  --grid-minor: light-dark(rgb(30 90 170 / .06), rgb(170 210 255 / .07));
+  --grid-major: light-dark(rgb(30 90 170 / .12), rgb(170 210 255 / .14));
+  --card: light-dark(rgb(255 255 255 / .85), rgb(12 35 64 / .85));
+}
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: -1px -1px;
+  background-attachment: fixed;
+}
+.tile, .quotes blockquote { background: var(--card); }
+.btn.primary { background: var(--ink); color: var(--bg); }
