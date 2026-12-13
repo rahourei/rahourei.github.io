@@ -140,3 +140,5 @@ body.wide main { max-width: 1080px; }
 .reads a { font-size: 19px; font-weight: 600; }
 .reads .by { color: var(--muted); font: 14px system-ui, sans-serif; margin-left: 8px; }
 .reads p { margin: 6px 0 0; color: var(--muted); }
+
+.posts li.empty { display: block; color: var(--muted); font-style: italic; }
