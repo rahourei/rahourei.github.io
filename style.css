@@ -117,6 +117,8 @@ blockquote cite::before { content: "— "; }
 .embed iframe { width: 100%; height: 100%; border: 0; display: block; }
 .tile .when { margin: 0 14px 6px; color: var(--muted); font: 13px system-ui, sans-serif; }
 
-/* Bigger profile photo */
-.photo { width: 240px; height: 240px; }
-@media (max-width: 560px) { .photo { width: 100%; max-width: 320px; height: auto; aspect-ratio: 1; } }
+/* Profile photo: full photo, natural shape */
+.photo { width: 240px; height: auto; background: none; }
+.photo img { height: auto; display: block; }
+header { align-items: flex-start; }
+@media (max-width: 560px) { .photo { width: 100%; max-width: 320px; } }
