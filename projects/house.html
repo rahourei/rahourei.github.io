@@ -18,6 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Gro
 <script>{const q=new URLSearchParams(location.search);if(q.has('tile'))document.documentElement.classList.add('tile');else if(window.self!==window.top)document.documentElement.classList.add('embedded')}</script>
 <style>.embedded header p,.embedded footer,.embedded h1{display:none}.embedded .bar button{min-height:36px;padding:0 12px;font-size:13px}
 .tile header,.tile footer,.tile .lbl{display:none!important}.tile #stage{pointer-events:none}</style>
+<style>#about{position:fixed;z-index:4;right:16px;top:120px;max-width:min(380px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;backdrop-filter:blur(8px);font-size:15px;line-height:1.5}#about h2{margin:0 0 8px;font-size:18px}#about p{margin:0 0 8px}.tile #about{display:none!important}</style>
 </head>
 <body>
 <style>
@@ -46,10 +47,16 @@ footer{position:fixed;left:16px;right:16px;bottom:12px;z-index:3;font-size:13px;
     <button id="labels" aria-pressed="false">Labels</button>
     <button id="zin" aria-label="Zoom in">+</button>
     <button id="zout" aria-label="Zoom out">−</button>
+    <button id="aboutb" aria-pressed="false">About</button>
   </div>
 </header>
 <div id="load">Loading model…</div>
 <div id="stage"></div>
+<aside id="about" hidden>
+  <h2>About this project</h2>
+  <p>I made this 3D model of our home with Claude, Anthropic's AI assistant, by giving it a walkthrough video of the house. It rebuilt the rooms and furniture as an interactive model you can spin around.</p>
+  <p>I did it to explore what the tool could do. The idea came from a YouTube video I had watched.</p>
+</aside>
 <footer>Plan has no dimensions — sizes scaled from a 1.8 m double bed, so treat them as approximate. Moveable items (bags, clothes, racks) left out.</footer>
 
 <script type="importmap">
@@ -443,6 +450,7 @@ stage.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();want.o
   const d=cam.position.clone().sub(ctr.target);
   d.setLength(THREE.MathUtils.clamp(d.length()*f,ctr.minDistance,ctr.maxDistance));
   cam.position.copy(ctr.target).add(d)},{capture:true,passive:false});
+btn('aboutb',e=>{const a=document.getElementById('about');a.hidden=!a.hidden;e.currentTarget.setAttribute('aria-pressed',!a.hidden)});
 addEventListener('resize',fit);
 fit();build(1.35);
 const k0=Math.max(1,1.25/cam.aspect);cam.position.set(C.x+8*k0,11*k0,C.z+12*k0);
