@@ -133,3 +133,10 @@ body.wide main { max-width: 1080px; }
 .quotes { column-gap: 28px; margin-top: 36px; }
 .quotes blockquote { margin: 0 0 28px; padding: 26px 26px 22px; }
 .quotes blockquote p { line-height: 1.65; margin-bottom: 12px; }
+
+/* Interesting reads */
+.reads { list-style: none; padding: 0 !important; margin-top: 28px !important; }
+.reads li { padding: 16px 0; border-bottom: 1px solid var(--line); margin: 0 !important; }
+.reads a { font-size: 19px; font-weight: 600; }
+.reads .by { color: var(--muted); font: 14px system-ui, sans-serif; margin-left: 8px; }
+.reads p { margin: 6px 0 0; color: var(--muted); }
