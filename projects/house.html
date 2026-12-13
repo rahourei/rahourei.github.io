@@ -43,7 +43,7 @@ footer{position:fixed;left:16px;right:16px;bottom:12px;z-index:3;font-size:13px;
     <button id="v3d" aria-pressed="true">3D</button>
     <button id="vplan" aria-pressed="false">Plan</button>
     <button id="walls" aria-pressed="false">Full walls</button>
-    <button id="labels" aria-pressed="true">Labels</button>
+    <button id="labels" aria-pressed="false">Labels</button>
     <button id="zin" aria-label="Zoom in">+</button>
     <button id="zout" aria-label="Zoom out">−</button>
   </div>
@@ -242,10 +242,12 @@ function fridge(){const g=grp(),S=M('#9ea2a6',{roughness:.35,metalness:.6});
   bx(g,.008,.3,.42,-.345,.55,0,'#fafafa');
   bx(g,.22,.32,.008,-.12,1.25,.335,'#fafafa');bx(g,.3,.26,.008,.14,1.3,.335,'#f4f4f4');for(let i=0;i<5;i++)bx(g,.26,.006,.009,.14,1.33+i*.04,.336,['#e74c3c','#f39c12','#27ae60','#2980b9','#8e44ad'][i]);
   return g}
-function tvUnit(){const g=grp(),C='#3a3b3d',Y=TM(woodT('#d9b442','#8a6a14'),1,1);
-  bx(g,1.5,.04,.4,0,.54,0,C,.01);bx(g,1.5,.06,.4,0,0,0,C);for(const x of [-.73,.73,0])bx(g,.04,.5,.4,x,.04,0,C);
-  bx(g,.68,.22,.02,-.37,.08,.2,Y,.005);bx(g,.68,.22,.02,-.37,.31,.2,Y,.005);bx(g,.68,.22,.02,.37,.08,.2,Y,.005);
-  for(const [x,y] of [[-.37,.18],[-.37,.41],[.37,.18]])bx(g,.12,.015,.02,x,y,.215,'#222');
+function tvUnit(){const g=grp(),C='#3a3b3d',Y=TM(woodT('#d9b442','#8a6a14'),1,1),K='#1b1b1c';
+  bx(g,1.5,.04,.4,0,.53,0,C,.01);bx(g,1.5,.06,.4,0,0,0,C);for(const x of [-.735,.735])bx(g,.03,.5,.4,x,.04,0,C);
+  bx(g,1.44,.03,.4,0,.27,0,C);bx(g,.03,.23,.4,0,.3,0,C);bx(g,1.44,.48,.02,0,.05,-.19,C);
+  bx(g,1.42,.19,.02,0,.07,.19,Y,.004);const h=cy(g,.022,.022,.025,.6,.155,.19,K,16);h.rotation.x=Math.PI/2;
+  bx(g,.68,.2,.02,.36,.31,.19,Y,.004);bx(g,.14,.025,.025,.36,.48,.19,K);
+  bx(g,.32,.11,.27,-.38,.3,-.02,'#e9e3d5');bx(g,.3,.03,.24,-.38,.41,-.02,'#d9d1c0');
   // TV
   bx(g,1.1,.64,.04,0,.66,-.02,M('#111',{roughness:.25}),.01);bx(g,1.06,.6,.005,0,.68,.0,M('#1c2127',{roughness:.1,metalness:.3}));
   for(const x of [-.4,.4])bx(g,.04,.1,.18,x,.58,-.02,'#222');
@@ -292,13 +294,24 @@ function basin(){const g=grp();
 function geyser(){const g=grp();const c=cy(g,.2,.2,.55,0,0,0,M('#efe7d4',{roughness:.4}));c.rotation.z=Math.PI/2;c.position.set(0,0,0);return g}
 function shower(){const g=grp();cy(g,.008,.008,.35,0,1.75,0,chrome,8);const a=cy(g,.008,.008,.3,0,2.08,.14,chrome,8);a.rotation.x=Math.PI/2;
   cy(g,.07,.05,.03,0,2.05,.3,chrome);bx(g,.18,.05,.06,0,.95,.04,chrome,.02);return g}
-function washer(){const g=grp();bx(g,.6,.85,.58,0,0,0,M('#f4f4f2',{roughness:.35}),.03);
-  const d=new THREE.Mesh(new THREE.TorusGeometry(.17,.025,10,32),M('#c8ccd0',{metalness:.5,roughness:.3}));d.position.set(0,.42,.3);g.add(d);
-  const gl=new THREE.Mesh(new THREE.CircleGeometry(.155,32),M('#2b3644',{roughness:.05,metalness:.3}));gl.position.set(0,.42,.292);g.add(gl);
-  bx(g,.56,.1,.01,0,.72,.29,'#e1e3e5');cy(g,.025,.025,.02,.18,.755,.29,'#888').rotation.x=Math.PI/2;return g}
+function washer(){const g=grp(),W=M('#f4f4f2',{roughness:.35});
+  bx(g,.56,.86,.58,0,0,0,W,.03);bx(g,.54,.03,.54,0,0,0,'#d9dadb');
+  bx(g,.54,.14,.1,0,.86,-.24,W,.02);bx(g,.4,.05,.012,0,.92,-.19,M('#2b3644',{roughness:.1}));
+  for(const x of [-.18,.18])cy(g,.022,.022,.02,x,.94,-.19,'#9aa0a6').rotation.x=Math.PI/2;
+  bx(g,.5,.025,.42,0,.86,.05,M('#e9eaeb',{roughness:.3}),.01);
+  const gl=new THREE.Mesh(new THREE.CircleGeometry(.15,32),M('#3a4656',{roughness:.05,metalness:.3,transparent:true,opacity:.85}));gl.rotation.x=-Math.PI/2;gl.position.set(0,.887,.05);g.add(gl);
+  bx(g,.12,.012,.03,0,.886,.24,'#bfc3c7');return g}
 function purifier(){const g=grp();bx(g,.26,.42,.26,0,0,0,M('#f7f8f9',{roughness:.3}),.04);bx(g,.22,.24,.005,0,.12,.13,M('#1f5aa6'),.004);return g}
 function hob(){const g=grp();bx(g,.65,.07,.42,0,0,0,steel,.01);for(const x of [-.16,.16]){cy(g,.09,.09,.01,x,.07,-.02,'#111');cy(g,.05,.05,.025,x,.075,-.02,'#333')}
   for(const x of [-.16,.16])cy(g,.022,.022,.02,x,.02,.21,'#111').rotation.x=Math.PI/2;return g}
+function xmasTree(){const g=grp(),Gm=M('#2c4a37',{roughness:1}),Sn=M('#f4f6f7',{roughness:1});
+  const sk=cy(g,.32,.22,.04,0,0,0,Sn,20);cy(g,.015,.015,.25,0,0,0,'#5a3b22',8);
+  const lv=[[.3,.3,.1],[.25,.26,.3],[.2,.24,.48],[.15,.22,.64],[.1,.2,.78],[.06,.16,.9]];
+  for(const [r,h,y] of lv){const c=new THREE.Mesh(new THREE.ConeGeometry(r,h,12),Gm);c.position.set(0,y+h/2,0);c.castShadow=true;g.add(c);
+    const s2=new THREE.Mesh(new THREE.ConeGeometry(r*.95,h*.3,12),Sn);s2.position.set(0,y+h*.7,0);g.add(s2)}
+  const cs=['#d62828','#f7b801','#1d70b8','#2a9d8f','#e63946','#c0c0c0'];
+  for(let i=0;i<22;i++){const t=rnd(),y=.15+t*.8,r=(1-t)*.27+.04,a=rnd()*6.28;const o=new THREE.Mesh(new THREE.SphereGeometry(.022,8,6),M(cs[i%cs.length],{roughness:.2,metalness:.4}));o.position.set(Math.cos(a)*r,y,Math.sin(a)*r);g.add(o)}
+  const st=new THREE.Mesh(new THREE.OctahedronGeometry(.05),M('#f2c230',{metalness:.6,roughness:.3}));st.position.set(0,1.1,0);g.add(st);return g}
 function sideTable(){const g=grp();bx(g,.45,.5,.35,0,0,0,darkWood,.02);return g}
 
 // counter run (world coords; front: 'x+' or 'z-')
@@ -362,18 +375,19 @@ function build(H){
   place(diningChair(),6.4,4.93,0);place(diningChair(),7.1,5.57,Math.PI);
   place(diningChair(),6.2,5.42,Math.PI/2);place(diningChair(),7.3,5.08,-Math.PI/2);
   place(shoeCab(),6.1,8.71,Math.PI);
+  place(xmasTree(),8.2,8.62,0);
   place(fridge(),4.64,8.55,Math.PI);
   label('Living & dining','approx. 6.7 × 4.4 m',6.4,7.0);
 
   // ---- KITCHEN ----
   counter(.62,1.25,7.05,8.35,'x+');
-  counter(.62,3.3,8.35,8.95,'z-',[2.68,3.24,8.42,8.88]);
-  cy(G,.012,.012,.25,2.96,.9,8.9,chrome,8);{const sp=bx(G,.02,.02,.16,0,0,0,chrome);sp.position.set(2.96,1.14,8.83);}
+  counter(.62,3.64,8.35,8.95,'z-',[2.95,3.5,8.42,8.88]);
+  cy(G,.012,.012,.25,3.22,.9,8.9,chrome,8);{const sp=bx(G,.02,.02,.16,0,0,0,chrome);sp.position.set(3.22,1.14,8.83);}
   place(hob(),1.55,8.62,0,.9);
   tiles(.62,3.62,.9,Math.min(H,1.45),8.9,8.94,tileT('#f1efea','#d6d1c7'),.3);
-  B(2.48,3.33,1.45,Math.min(H,2.2),8.58,8.94,kWood,true);B(2.52,2.9,1.49,Math.min(H,2.16),8.57,8.58,glass);B(2.92,3.29,1.49,Math.min(H,2.16),8.57,8.58,glass);
-  for(let y=1.65;y<Math.min(H,2.1);y+=.25)B(2.5,3.31,y,y+.015,8.6,8.92,'#c9b38a');
-  place(purifier(),3.48,8.8,Math.PI,1.3);
+  B(1.7,2.56,1.45,Math.min(H,2.2),8.58,8.94,kWood,true);B(1.74,2.12,1.49,Math.min(H,2.16),8.57,8.58,glass);B(2.14,2.52,1.49,Math.min(H,2.16),8.57,8.58,glass);
+  for(let y=1.65;y<Math.min(H,2.1);y+=.25)B(1.72,2.54,y,y+.015,8.6,8.92,'#c9b38a');
+  place(purifier(),3.5,8.05,-Math.PI/2,1.3);
   label('Kitchen','approx. 3.1 × 3.0 m',2.2,7.4);
   place(washer(),-.15,8.52,Math.PI/2);
   label('Utility','',0,6.8);
@@ -409,7 +423,7 @@ function build(H){
 }
 
 // ---------- UI ----------
-let showL=true,full=false;
+let showL=false,full=false;
 const want={p:new THREE.Vector3(),on:false};
 function fit(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
 function setView(p){
@@ -422,9 +436,9 @@ btn('walls',e=>{full=!full;e.currentTarget.setAttribute('aria-pressed',full);bui
 btn('labels',e=>{showL=!showL;e.currentTarget.setAttribute('aria-pressed',showL);G.traverse(o=>{if(o.userData.lbl)o.visible=showL})});
 const zoom=f=>{want.on=false;const d=cam.position.clone().sub(ctr.target);const n=THREE.MathUtils.clamp(d.length()*f,ctr.minDistance,ctr.maxDistance);want.p.copy(ctr.target).add(d.setLength(n));want.on=true};
 btn('zin',()=>zoom(.65));btn('zout',()=>zoom(1.5));
-// Fast wheel/trackpad zoom (replaces the built-in slow one). Pinch on a trackpad arrives as a wheel event with ctrlKey.
+// Fast wheel/trackpad zoom. Pinch on a trackpad arrives as a wheel event with ctrlKey.
 stage.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();want.on=false;
-  let dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);
+  const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);
   const f=Math.exp(dy*(e.ctrlKey?0.025:0.004));
   const d=cam.position.clone().sub(ctr.target);
   d.setLength(THREE.MathUtils.clamp(d.length()*f,ctr.minDistance,ctr.maxDistance));
