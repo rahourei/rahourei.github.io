@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog – Mukul</title>
+  <meta name="claude:search" content="Blog tab of a minimal personal homepage: a dated list of posts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+<main>
+  <nav class="tabs">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="blog.html" aria-current="page">Blog</a>
+    <a href="things.html">Quotes</a>
+    <a href="reads.html">Reads</a>
+  </nav>
+  <!-- ===== BLOG. To add a post: copy posts/_template.html to posts/my-post.html, write it,
+       then add a line like this inside the list (newest on top) and delete the "yet to pick up the pen" line:
+       <li><span class="when">Jan 5, 2027</span><a href="posts/my-post.html">My post title</a></li> ===== -->
+  <h1 style="margin-top:28px">Blog</h1>
+  <ul class="posts">
+    <li class="empty">Mukul is yet to pick up the pen. Check back soon.</li>
+  </ul>
+
+  <footer>© 2026 Mukul</footer>
+</main>
+<script>for(const a of document.querySelectorAll('a[href^="http"]'))if(a.host!==location.host){a.target="_blank";a.rel="noopener"}</script>
+</body>
+</html>

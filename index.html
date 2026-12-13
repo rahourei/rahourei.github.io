@@ -7,13 +7,14 @@
   <meta name="claude:search" content="A minimal, text-forward personal homepage with a photo, short bio, work history, education, a blog list and ways to get in touch by email or by booking a meeting. Simple black-on-white style in the spirit of an academic or engineer's homepage.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <main>
   <nav class="tabs">
     <a href="index.html" aria-current="page">Home</a>
     <a href="projects.html">Projects</a>
+    <a href="blog.html">Blog</a>
     <a href="things.html">Quotes</a>
     <a href="reads.html">Reads</a>
   </nav>
@@ -21,8 +22,8 @@
   <!-- TIP: anything marked "hidden" is switched off until its content is real. Delete the word hidden to show it. -->
   <!-- ===== HEADER: name, photo, profile links ===== -->
   <header>
-    <!-- To add your photo: put a file called photo.jpg next to this file,
-         then replace the line below with: <img src="photo.jpg?v=2" alt="Mukul"> -->
+    <!-- Your photo: replace photo.jpg to change it.
+         Bump the ?v= number so browsers show the new one. -->
     <div class="photo"><img src="photo.jpg?v=2" alt="Mukul"></div>
     <div>
       <h1>Mukul</h1>
@@ -32,22 +33,21 @@
         <a hidden href="https://github.com/YOUR-GITHUB" target="_blank" rel="noopener">GitHub</a>
         <a hidden href="https://x.com/YOUR-HANDLE" target="_blank" rel="noopener">X / Twitter</a>
       </p>
+      <div class="about">
+      <p>
+        Hi, I'm Mukul. I live in Bengaluru, where I've spent the last eight years
+        helping build electric scooters at Ather Energy. I got hooked on electric
+        vehicles back at IIT Bombay, building a race car with a bunch of friends who
+        cared way too much about battery packs.
+      </p>
+      <p>
+        Outside work I'm a husband (married since July 2023), and I still love swimming
+        and sports from my hostel triathlon days. <span hidden>The <a href="things.html">Interesting things</a> tab is where I keep links and
+        quotes that stuck with me.</span>
+      </p>
+      </div>
     </div>
   </header>
-
-  <!-- ===== BIO (a draft; edit freely) ===== -->
-  <h2>About</h2>
-  <p>
-    Hi, I'm Mukul. I live in Bengaluru, where I've spent the last eight years
-    helping build electric scooters at Ather Energy. I got hooked on electric
-    vehicles back at IIT Bombay, building a race car with a bunch of friends who
-    cared way too much about battery packs.
-  </p>
-  <p>
-    Outside work I'm a husband (married since July 2023), and I still love swimming
-    and sports from my hostel triathlon days. <span hidden>The <a href="things.html">Interesting things</a> tab is where I keep links and
-    quotes that stuck with me.</span>
-  </p>
 
   <!-- ===== WORK HISTORY (newest first). Copy a <div class="item"> block to add a job. ===== -->
   <h2 id="work">Work</h2>
@@ -87,14 +87,6 @@
     <div class="when">2013 – 2017</div>
     <div><b>B.Tech., Mechanical Engineering</b>, IIT Bombay<br><span class="what">Awarded the Institute Technical Colour (given to 0.2% of students). Formula Student, teaching assistant, and hostel sports in triathlon, hockey, swimming and water polo.</span></div>
   </div>
-
-  <!-- ===== BLOG. To add a post: copy posts/_template.html to posts/my-post.html, write it,
-       then add a line like this inside the list (newest on top) and delete the "yet to pick up the pen" line:
-       <li><span class="when">Jan 5, 2027</span><a href="posts/my-post.html">My post title</a></li> ===== -->
-  <h2 id="blog">Blog</h2>
-  <ul class="posts">
-    <li class="empty">Mukul is yet to pick up the pen. Check back soon.</li>
-  </ul>
 
   <!-- ===== CONTACT ===== -->
   <h2 id="contact">Say hi</h2>

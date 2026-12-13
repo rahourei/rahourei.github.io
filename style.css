@@ -142,3 +142,11 @@ body.wide main { max-width: 1080px; }
 .reads p { margin: 6px 0 0; color: var(--muted); }
 
 .posts li.empty { display: block; color: var(--muted); font-style: italic; }
+
+/* One width on every page, so the header and tabs never move */
+main, body.wide main { max-width: 1000px; }
+header { flex-wrap: nowrap; gap: 32px; }
+header > div:last-child { flex: 1; }
+.about { margin-top: 18px; }
+.about p { margin: 0 0 12px; }
+@media (max-width: 700px) { header { flex-wrap: wrap; } }
