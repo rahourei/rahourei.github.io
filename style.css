@@ -1,0 +1,100 @@
+/* ---------- Colours and fonts ---------- */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #121417);
+  --ink: light-dark(#1a1a1a, #e8e8e8);
+  --muted: light-dark(#666666, #9aa0a6);
+  --line: light-dark(#e5e5e5, #2a2e33);
+  --link: light-dark(#1a5fb4, #78aeff);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 "Source Serif 4", Georgia, serif;
+  overflow-x: clip;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+
+/* ---------- Header with photo ---------- */
+header { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+.photo {
+  width: 150px; height: 150px; border-radius: 8px; flex: none;
+  background: var(--line); display: grid; place-items: center;
+  color: var(--muted); font: 14px system-ui, sans-serif; overflow: hidden;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+h1 { font-size: 40px; line-height: 1.05; margin: 0 0 6px; font-weight: 600; }
+.tagline { margin: 0; color: var(--muted); }
+.links { margin: 10px 0 0; display: flex; gap: 14px; flex-wrap: wrap; font: 15px system-ui, sans-serif; }
+
+/* ---------- Sections ---------- */
+h2 {
+  font-size: 22px; margin: 44px 0 12px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--line); font-weight: 600;
+}
+p { margin: 0 0 14px; }
+
+/* Work + education timeline */
+.item { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 8px 0; }
+.item .when { color: var(--muted); font: 14px/1.9 system-ui, sans-serif; }
+.item b { font-weight: 600; }
+.item .what { color: var(--muted); font-size: 15px; }
+
+/* Blog list */
+.posts { list-style: none; padding: 0; margin: 0; }
+.posts li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 6px 0; }
+.posts .when { color: var(--muted); font: 14px/1.9 system-ui, sans-serif; }
+
+/* Contact buttons */
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.btn {
+  display: inline-block; padding: 11px 18px; border-radius: 6px;
+  border: 1px solid var(--ink); color: var(--ink);
+  font: 15px system-ui, sans-serif; min-height: 44px;
+}
+.btn.primary { background: var(--ink); color: var(--bg); }
+.btn:hover { text-decoration: none; opacity: .85; }
+
+.note { font: 13px system-ui, sans-serif; color: var(--muted); }
+footer { margin-top: 56px; color: var(--muted); font: 14px system-ui, sans-serif; }
+
+/* ---------- Blog post pages ---------- */
+article h1 { font-size: 34px; margin-top: 24px; }
+article .date { color: var(--muted); font: 14px system-ui, sans-serif; margin-bottom: 28px; }
+
+@media (max-width: 560px) {
+  .item, .posts li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  h1 { font-size: 32px; }
+}
+
+/* Roles nested under one company */
+.item .item { grid-template-columns: 120px minmax(0, 1fr); padding: 4px 0 0; }
+.item .item:first-of-type { margin-top: 6px; }
+@media (max-width: 560px) { .item .item { grid-template-columns: minmax(0, 1fr); } }
+
+/* Interesting things + quotes */
+main ul:not(.posts) { padding-left: 20px; margin: 0; }
+main ul:not(.posts) li { margin: 6px 0; }
+blockquote { margin: 0 0 18px; padding: 2px 0 2px 18px; border-left: 3px solid var(--line); }
+blockquote p { font-style: italic; margin: 0 0 4px; font-size: 18px; }
+blockquote cite { color: var(--muted); font: 14px system-ui, sans-serif; font-style: normal; }
+blockquote cite::before { content: "— "; }
+
+/* Tabs at the top of every page */
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 32px; border-bottom: 1px solid var(--line); font: 15px system-ui, sans-serif; }
+.tabs a { padding: 12px 14px; min-height: 44px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a:hover { color: var(--ink); text-decoration: none; }
+.tabs a[aria-current=page] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+
+/* Anything marked hidden stays hidden */
+[hidden] { display: none !important; }

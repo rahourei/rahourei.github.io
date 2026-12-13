@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mukul</title>
+  <meta name="claude:search" content="A minimal, text-forward personal homepage with a photo, short bio, work history, education, a blog list and ways to get in touch by email or by booking a meeting. Simple black-on-white style in the spirit of an academic or engineer's homepage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav class="tabs" hidden>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="things.html">Interesting things</a>
+  </nav>
+
+  <!-- TIP: anything marked "hidden" is switched off until its content is real. Delete the word hidden to show it. -->
+  <!-- ===== HEADER: name, photo, profile links ===== -->
+  <header>
+    <!-- To add your photo: put a file called photo.jpg next to this file,
+         then replace the line below with: <img src="photo.jpg" alt="Mukul"> -->
+    <div class="photo">Your photo</div>
+    <div>
+      <h1>Mukul</h1>
+      <p class="tagline">Building electric scooters at Ather Energy. Bengaluru.</p>
+      <p class="links">
+        <a href="https://www.linkedin.com/in/mukul13/">LinkedIn</a>
+        <a hidden href="https://github.com/YOUR-GITHUB">GitHub</a>
+        <a hidden href="https://x.com/YOUR-HANDLE">X / Twitter</a>
+      </p>
+    </div>
+  </header>
+
+  <!-- ===== BIO (a draft; edit freely) ===== -->
+  <h2>About</h2>
+  <p>
+    Hi, I'm Mukul. I live in Bengaluru, where I've spent the last eight years
+    helping build electric scooters at Ather Energy. I got hooked on electric
+    vehicles back at IIT Bombay, building a race car with a bunch of friends who
+    cared way too much about battery packs.
+  </p>
+  <p>
+    Outside work I'm a husband (married since July 2023), and I still love swimming
+    and sports from my hostel triathlon days. <span hidden>The <a href="things.html">Interesting things</a> tab is where I keep links and
+    quotes that stuck with me.</span>
+  </p>
+
+  <!-- ===== WORK HISTORY (newest first). Copy a <div class="item"> block to add a job. ===== -->
+  <h2 id="work">Work</h2>
+  <div class="item">
+    <div class="when">2018 – now</div>
+    <div><b>Ather Energy</b>, Bengaluru<br><span class="what">Electric scooters and the AtherGrid charging network.</span>
+      <div class="item">
+        <div class="when">Apr 2026 – now</div>
+        <div><b>Development Quality Assurance Head</b></div>
+      </div>
+      <div class="item">
+        <div class="when">2022 – 2026</div>
+        <div><b>Product Owner</b></div>
+      </div>
+      <div class="item">
+        <div class="when">2020 – 2022</div>
+        <div><b>Engineering Module Lead</b><br><span class="what">Led the battery module, driving cost optimization, capacity planning and problem-solving.</span></div>
+      </div>
+      <div class="item">
+        <div class="when">2018 – 2019</div>
+        <div><b>Process and Systems Designer</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="item">
+    <div class="when">2017 – 2018</div>
+    <div><b>Associate Manager</b>, Vedanta Resources, Bathinda<br><span class="what">Brought in the OSI PI System and anomaly detection based on advanced pattern recognition. Led the asset optimization framework and rolled out SAP S/4HANA Plant Maintenance for 4,000+ assets.</span></div>
+  </div>
+  <div class="item">
+    <div class="when">2015 – 2017</div>
+    <div><b>Chief Mechanical Officer</b>, IIT Bombay Racing<br><span class="what">Led 40 engineers designing and building an electric race car for Formula Student UK. Managed a ₹20 lakh budget and sponsor relationships, and designed a lithium polymer battery pack with 32% higher specific power than the year before.</span></div>
+  </div>
+
+  <!-- ===== EDUCATION ===== -->
+  <h2>Education</h2>
+  <div class="item">
+    <div class="when">2013 – 2017</div>
+    <div><b>B.Tech., Mechanical Engineering</b>, IIT Bombay<br><span class="what">Awarded the Institute Technical Colour (given to 0.2% of students). Formula Student, teaching assistant, and hostel sports in triathlon, hockey, swimming and water polo.</span></div>
+  </div>
+
+  <!-- ===== BLOG. To add a post: copy posts/_template.html, then add one <li> line below (newest on top). ===== -->
+  <div id="blog-section" hidden>  <!-- delete the word "hidden" to show the blog -->
+  <h2 id="blog">Blog</h2>
+  <ul class="posts">
+    <li><span class="when">Dec 13, 2026</span><a href="posts/hello-world.html">Hello world: why I made this site</a></li>
+    <li><span class="when">Nov 30, 2026</span><a href="posts/lessons-from-work.html">Three lessons from my first years at work</a></li>
+  </ul>
+  </div>
+
+  <!-- ===== CONTACT ===== -->
+  <h2 id="contact">Say hi</h2>
+  <p>I'm always happy to chat about EVs, building products, or anything on this page. Drop me an email.</p>
+  <div class="buttons">
+    <a hidden class="btn primary" href="https://cal.com/YOUR-USERNAME">Book a meeting</a>
+    <a class="btn primary" href="mailto:ramukul7@gmail.com">Email me</a>
+  </div>
+  <p class="note" style="margin-top:12px">Email: ramukul7@gmail.com</p>
+
+  <footer>© 2026 Mukul</footer>
+</main>
+</body>
+</html>
