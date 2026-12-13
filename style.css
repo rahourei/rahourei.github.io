@@ -129,3 +129,7 @@ body.wide main { max-width: 1080px; }
 .quotes blockquote { break-inside: avoid; margin: 0 0 16px; padding: 18px 18px 14px; border: 1px solid var(--line); border-left: 3px solid var(--link); border-radius: 10px; }
 .quotes blockquote p { font-size: 17px; line-height: 1.5; }
 #shuffle { cursor: pointer; background: none; }
+/* More breathing room for quote tiles */
+.quotes { column-gap: 28px; margin-top: 36px; }
+.quotes blockquote { margin: 0 0 28px; padding: 26px 26px 22px; }
+.quotes blockquote p { line-height: 1.65; margin-bottom: 12px; }
