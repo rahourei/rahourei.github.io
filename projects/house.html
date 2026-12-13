@@ -75,7 +75,7 @@ const dark=th==='dark'||(th!=='light'&&matchMedia('(prefers-color-scheme: dark)'
 const scene=new THREE.Scene();scene.background=new THREE.Color(dark?'#171513':'#e7e4df');
 const cam=new THREE.PerspectiveCamera(38,1,.1,200);
 const ctr=new OrbitControls(cam,renderer.domElement);
-ctr.enableDamping=true;ctr.maxPolarAngle=Math.PI*.49;ctr.minDistance=2.5;ctr.maxDistance=45;ctr.zoomSpeed=3;ctr.zoomToCursor=true;
+ctr.enableDamping=true;ctr.maxPolarAngle=Math.PI*.49;ctr.minDistance=2.5;ctr.maxDistance=45;ctr.zoomSpeed=3;
 const TILE=document.documentElement.classList.contains("tile");if(TILE){ctr.autoRotate=true;ctr.autoRotateSpeed=1.2}
 const C=new THREE.Vector3(5,0,4.6);ctr.target.copy(C);
 
@@ -422,6 +422,13 @@ btn('walls',e=>{full=!full;e.currentTarget.setAttribute('aria-pressed',full);bui
 btn('labels',e=>{showL=!showL;e.currentTarget.setAttribute('aria-pressed',showL);G.traverse(o=>{if(o.userData.lbl)o.visible=showL})});
 const zoom=f=>{want.on=false;const d=cam.position.clone().sub(ctr.target);const n=THREE.MathUtils.clamp(d.length()*f,ctr.minDistance,ctr.maxDistance);want.p.copy(ctr.target).add(d.setLength(n));want.on=true};
 btn('zin',()=>zoom(.65));btn('zout',()=>zoom(1.5));
+// Fast wheel/trackpad zoom (replaces the built-in slow one). Pinch on a trackpad arrives as a wheel event with ctrlKey.
+stage.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();want.on=false;
+  let dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);
+  const f=Math.exp(dy*(e.ctrlKey?0.025:0.004));
+  const d=cam.position.clone().sub(ctr.target);
+  d.setLength(THREE.MathUtils.clamp(d.length()*f,ctr.minDistance,ctr.maxDistance));
+  cam.position.copy(ctr.target).add(d)},{capture:true,passive:false});
 addEventListener('resize',fit);
 fit();build(1.35);
 const k0=Math.max(1,1.25/cam.aspect);cam.position.set(C.x+8*k0,11*k0,C.z+12*k0);
