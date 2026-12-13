@@ -264,18 +264,37 @@ function shoeCab(){const g=grp();bx(g,.9,1.15,.42,0,.06,0,darkWood,.01);bx(g,.9,
   bx(g,.012,.14,.02,-.03,.62,.225,'#222');bx(g,.012,.14,.02,.03,.62,.225,'#222');return g}
 function diningTable(){const g=grp();bx(g,1.35,.04,.9,0,.71,0,midWood,.01);bx(g,1.25,.08,.8,0,.63,0,midWood);
   for(const [x,z] of [[-.62,-.4],[.62,-.4],[-.62,.4],[.62,.4]])bx(g,.06,.71,.06,x,0,z,midWood);return g}
-function desk(){const g=grp(),K='#1d1d1f';bx(g,1.25,.03,.62,0,.73,0,M('#fbfbfb',{roughness:.5}),.008);
-  for(const x of [-.55,.55]){const a=bx(g,.03,.76,.03,x,0,.18,K);a.rotation.x=.25;const b=bx(g,.03,.76,.03,x,0,-.18,K);b.rotation.x=-.25}
-  bx(g,1.2,.02,.03,0,.6,-.28,K);
-  bx(g,.42,.12,.22,.38,.76,-.18,K,.01);bx(g,.4,.025,.2,.38,.88,-.18,TM(woodT('#d8b56a','#7a5a20'),1,1));
-  // laptop
+function rod(p,a,b,r,m){const A=new THREE.Vector3(...a),Bv=new THREE.Vector3(...b),d=Bv.clone().sub(A);
+  const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),10),m);c.position.copy(A).add(Bv).multiplyScalar(.5);
+  c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());c.castShadow=true;p.add(c);return c}
+function desk(){const g=grp(),K=M('#1d1d1f',{roughness:.5});
+  bx(g,1.25,.03,.62,0,.73,0,M('#fbfbfb',{roughness:.5}),.008);
+  // A-frame ends: legs meet under the top, splay front/back at the floor
+  for(const x of [-.55,.55]){rod(g,[x,.73,-.07],[x,0,-.27],.016,K);rod(g,[x,.73,.07],[x,0,.27],.016,K);bx(g,.04,.03,.2,x,.7,0,K)}
+  // riser shelf: long side runs front-to-back at the wall end
+  bx(g,.26,.12,.42,.46,.76,.08,K,.006);bx(g,.004,.08,.4,.329,.78,.08,TM(woodT('#d8b56a','#7a5a20'),1,1));
+  const pk=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),M('#f2a7b8',{roughness:1}));pk.position.set(.47,.94,.12);g.add(pk);
+  const wh=new THREE.Mesh(new THREE.SphereGeometry(.045,16,12),M('#f7f7f2',{roughness:1}));wh.scale.y=1.2;wh.position.set(.43,.93,.0);g.add(wh);
+  const ck=cy(g,.065,.065,.03,.47,.88,.24,'#5b3a22');ck.rotation.x=-1.2;
+  // magazine file holder with clipboard, against the back wall
+  {const f=grp(),Wt=M('#f6f6f4',{roughness:.4});bx(f,.12,.3,.02,0,0,-.09,Wt);bx(f,.12,.02,.2,0,0,0,Wt);
+    bx(f,.012,.3,.2,-.054,0,0,Wt);const sd=bx(f,.012,.3,.2,.054,0,0,Wt);
+    const cb=bx(f,.24,.34,.012,0,.02,-.05,M('#9ea3a8',{roughness:.4}));cb.rotation.y=Math.PI/2;cb.position.x=0;
+    bx(f,.008,.26,.2,-.01,.06,-.04,'#fafafa');f.position.set(.42,.76,-.2);f.rotation.y=Math.PI/2;g.add(f)}
+  // laptop + notebook
   bx(g,.32,.015,.22,-.02,.76,.06,M('#2a2d34',{roughness:.3,metalness:.4}),.004);
   const sc=bx(g,.32,.21,.01,-.02,.775,-.05,M('#16181c',{roughness:.2,metalness:.3}),.003);sc.rotation.x=-.25;
-  // lamp
-  cy(g,.07,.07,.02,-.48,.76,-.15,steel);const l=grp();cy(l,.008,.008,.36,0,0,0,steel,8);l.rotation.z=.35;l.position.set(-.48,.78,-.15);g.add(l);
-  const l2=grp();cy(l2,.008,.008,.3,0,0,0,steel,8);l2.rotation.z=-1.1;l2.position.set(-.6,1.1,-.15);g.add(l2);
-  const sh=new THREE.Mesh(new THREE.SphereGeometry(.07,16,8,0,Math.PI*2,0,Math.PI/2),steel);sh.rotation.z=2.3;sh.position.set(-.36,1.18,-.15);sh.castShadow=true;g.add(sh);
-  bx(g,.24,.015,.31,-.3,.76,.1,'#7d1f2a',.004);return g}
+  bx(g,.24,.015,.31,-.32,.76,.12,'#7d1f2a',.004);
+  // architect lamp: base, lower arm, elbow, upper arm, dome shade
+  const S=steel,P0=[-.48,.78,-.2],P1=[-.44,1.13,-.22],P2=[-.2,1.15,-.15];
+  cy(g,.075,.07,.02,P0[0],.76,P0[2],S,24);
+  rod(g,P0,P1,.01,S);rod(g,[P0[0]+.02,P0[1],P0[2]+.02],[P1[0]+.02,P1[1],P1[2]+.02],.006,S);
+  rod(g,P1,P2,.01,S);rod(g,[P1[0],P1[1]+.03,P1[2]],[P2[0],P2[1]+.03,P2[2]],.006,S);
+  for(const p of [P1,P2]){const k=new THREE.Mesh(new THREE.SphereGeometry(.018,12,8),S);k.position.set(...p);g.add(k)}
+  const sh=new THREE.Mesh(new THREE.SphereGeometry(.075,24,12,0,Math.PI*2,0,Math.PI/2),M('#d9dcde',{roughness:.15,metalness:.9,side:THREE.DoubleSide}));
+  sh.position.set(P2[0]+.04,P2[1]-.04,P2[2]);sh.rotation.z=-.45;sh.castShadow=true;g.add(sh);
+  const bl=new THREE.Mesh(new THREE.SphereGeometry(.03,12,8),M('#fff8e0',{emissive:'#fff1c0',emissiveIntensity:.6}));bl.position.set(P2[0]+.03,P2[1]-.06,P2[2]);g.add(bl);
+  return g}
 function wardrobe(w,doors,mirrorAt,h=2.0){const g=grp(),dw=w/doors;bx(g,w,h,.58,0,.03,0,darkWood,.01);bx(g,w,.03,.56,0,0,0,'#1a120e');
   for(let i=0;i<doors;i++){const x=-w/2+dw/2+i*dw;bx(g,dw-.012,h-.06,.02,x,.06,.29,darkWood,.004);
     if(i===mirrorAt)bx(g,dw*.45,h*.55,.008,x,.5,.305,mirror);
