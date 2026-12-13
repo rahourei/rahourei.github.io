@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects – Mukul</title>
+  <meta name="claude:search" content="Projects tab of a minimal personal homepage, showing things built outside work, starting with an interactive 3D model of a home.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav class="tabs">
+    <a href="index.html">Home</a>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="things.html" hidden>Interesting things</a>
+  </nav>
+  <h1 style="margin-top:28px">Projects</h1>
+  <p class="tagline">Things I've built and tinkered with outside work.</p>
+
+  <!-- ===== PROJECTS. Copy a <section class="project"> block to add one (newest on top). ===== -->
+  <section class="project">
+    <h2>My house in 3D</h2>
+    <p>
+      An interactive 3D model of our apartment, rebuilt from the floor plan and a
+      walkthrough video. You can spin it around, zoom in, switch to a top-down
+      plan view, and toggle room labels.
+    </p>
+    <div class="embed"><iframe src="projects/house.html" title="3D model of my house" loading="lazy"></iframe></div>
+    <p class="note"><a href="projects/house.html">Open full screen →</a></p>
+  </section>
+
+  <footer>© 2026 Mukul</footer>
+</main>
+</body>
+</html>
