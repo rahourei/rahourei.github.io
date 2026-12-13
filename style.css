@@ -122,3 +122,10 @@ blockquote cite::before { content: "— "; }
 .photo img { height: auto; display: block; }
 header { align-items: flex-start; }
 @media (max-width: 560px) { .photo { width: 100%; max-width: 320px; } }
+
+/* Quote tiles (shuffled on every visit) */
+body.wide main { max-width: 1080px; }
+.quotes { columns: 3 260px; column-gap: 16px; margin-top: 24px; }
+.quotes blockquote { break-inside: avoid; margin: 0 0 16px; padding: 18px 18px 14px; border: 1px solid var(--line); border-left: 3px solid var(--link); border-radius: 10px; }
+.quotes blockquote p { font-size: 17px; line-height: 1.5; }
+#shuffle { cursor: pointer; background: none; }
