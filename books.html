@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books – Mukul</title>
+  <meta name="claude:search" content="Books tab of a minimal personal homepage: a cover grid of books currently being read and favourite books, linking to Goodreads, with a button to connect on Goodreads.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+<main>
+  <nav class="tabs">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="blog.html">Blog</a>
+    <a href="things.html">Quotes</a>
+    <a href="reads.html">Reads</a>
+    <a href="books.html" aria-current="page">Books</a>
+  </nav>
+  <h1 style="margin-top:28px">Books</h1>
+  <p class="tagline">What I'm reading and the books I keep recommending. I track everything on Goodreads.</p>
+  <div class="buttons" style="margin-top:14px">
+    <a class="btn primary" href="https://www.goodreads.com/user/show/138104542-mukul-jangid" target="_blank" rel="noopener">Connect with me on Goodreads</a>
+    <a class="btn" href="https://www.goodreads.com/review/list/138104542" target="_blank" rel="noopener">See all my shelves</a>
+  </div>
+
+  <!-- ===== BOOKS. Copy an <a class="book"> block to add one. Cover = the book's image address on Goodreads. ===== -->
+  <h2>Currently reading</h2>
+  <div class="books">
+    <a class="book" href="https://www.goodreads.com/book/show/119390.If_You_Meet_the_Buddha_on_the_Road_Kill_Him_The_Pilgrimage_of_Psychotherapy_Patients" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1316542361l/119390.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1316542361l/119390._SY160_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>If You Meet the Buddha on the Road, Kill Him!</b><span>Sheldon B. Kopp</span>
+    </a>
+    <a class="book" href="https://www.goodreads.com/book/show/376237.Toyota_Production_System" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348976015l/376237.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348976015l/376237._SX98_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>Toyota Production System</b><span>Taiichi Ohno</span>
+    </a>
+    <a class="book" href="https://www.goodreads.com/book/show/199295788-more-days-at-the-morisaki-bookshop" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1702571991l/199295788.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1702571991l/199295788._SX98_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>More Days at the Morisaki Bookshop</b><span>Satoshi Yagisawa</span>
+    </a>
+  </div>
+
+  <h2>Favourites</h2>
+  <div class="books">
+    <a class="book" href="https://www.goodreads.com/book/show/6900.Tuesdays_with_Morrie" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1423763749l/6900.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1423763749l/6900._SY75_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>Tuesdays with Morrie</b><span>Mitch Albom</span>
+    </a>
+    <a class="book" href="https://www.goodreads.com/book/show/170448.Animal_Farm" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1325861570l/170448.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1325861570l/170448._SY75_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>Animal Farm</b><span>George Orwell</span>
+    </a>
+    <a class="book" href="https://www.goodreads.com/book/show/7913305-the-immortals-of-meluha" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1334659192l/7913305.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1334659192l/7913305._SY75_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>The Immortals of Meluha</b><span>Amish Tripathi</span>
+    </a>
+    <a class="book" href="https://www.goodreads.com/book/show/40948565-the-secret-of-the-nagas" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1532560274l/40948565.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1532560274l/40948565._SY75_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>The Secret of the Nagas</b><span>Amish Tripathi</span>
+    </a>
+    <a class="book" href="https://www.goodreads.com/book/show/12820793-the-oath-of-the-vayuputras" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1357242702l/12820793.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1357242702l/12820793._SX50_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>The Oath of the Vayuputras</b><span>Amish Tripathi</span>
+    </a>
+    <a class="book" href="https://www.goodreads.com/book/show/24709327-scion-of-ikshvaku" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1428418378l/24709327.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1428418378l/24709327._SX50_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>Scion of Ikshvaku</b><span>Amish Tripathi</span>
+    </a>
+    <a class="book" href="https://www.goodreads.com/book/show/34680719-sita" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1493895603l/34680719.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1493895603l/34680719._SY75_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>Sita</b><span>Amish Tripathi</span>
+    </a>
+    <a class="book" href="https://www.goodreads.com/book/show/35657708-how-to-build-a-car" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1509876857l/35657708.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1509876857l/35657708._SX50_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>How To Build A Car</b><span>Adrian Newey</span>
+    </a>
+    <a class="book" href="https://www.goodreads.com/book/show/36318925-dharmayoddha-kalki" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1506612407l/36318925.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1506612407l/36318925._SX50_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>Dharmayoddha Kalki</b><span>Kevin Missal</span>
+    </a>
+    <a class="book" href="https://www.goodreads.com/book/show/42110705-satyayoddha-kalki" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1538411280l/42110705.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1538411280l/42110705._SY75_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>Satyayoddha Kalki</b><span>Kevin Missal</span>
+    </a>
+    <a class="book" href="https://www.goodreads.com/book/show/42122936-vanara--the-legend-of-baali-sugreeva-and-tara" target="_blank" rel="noopener">
+      <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1538548806l/42122936.jpg" data-s="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1538548806l/42122936._SY75_.jpg" onerror="this.onerror=null;this.src=this.dataset.s" alt="" loading="lazy">
+      <b>Vanara: The Legend of Baali, Sugreeva and Tara</b><span>Anand Neelakantan</span>
+    </a>
+  </div>
+
+  <footer>© 2026 Mukul</footer>
+</main>
+<script>for(const a of document.querySelectorAll('a[href^="http"]'))if(a.host!==location.host){a.target="_blank";a.rel="noopener"}</script>
+</body>
+</html>
