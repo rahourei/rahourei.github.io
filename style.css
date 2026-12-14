@@ -185,3 +185,104 @@ body {
 .book b { display: block; font-size: 14px; line-height: 1.3; }
 .book span { display: block; color: var(--muted); font: 13px system-ui, sans-serif; margin-top: 2px; }
 @media (prefers-reduced-motion: reduce) { .book img { transition: none; } }
+
+/* =================================================================
+   Livelier look: accent colour, drafting details, motion, mobile
+   ================================================================= */
+:root { --accent: light-dark(#d9480f, #ff9f43); }
+
+/* Sticky tab bar with a frosted background */
+.tabs {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { flex: none; transition: color .2s, border-color .2s; }
+.tabs a[aria-current=page] { border-bottom-color: var(--accent); }
+
+/* Name and photo */
+h1 { font-size: clamp(34px, 6vw, 52px); letter-spacing: -.01em; }
+header h1::after { content: "."; color: var(--accent); }
+.tagline { color: var(--muted); }
+.photo { outline: 1px dashed var(--line); outline-offset: 7px; border-radius: 6px; }
+.photo img { transition: transform .6s ease; }
+.photo:hover img { transform: scale(1.03); }
+
+/* Section headings: drafting diamond + dashed rule */
+main h2 {
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px dashed var(--line);
+}
+main h2::before {
+  content: ""; flex: none; width: 9px; height: 9px;
+  border: 2px solid var(--accent); transform: rotate(45deg);
+}
+
+/* Links: accent underline that grows on hover */
+main a:not(.btn):not(.tile):not(.book):not(.tabs a) {
+  text-decoration: none;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0 1.5px;
+  transition: background-size .25s, color .2s;
+}
+main a:not(.btn):not(.tile):not(.book):hover { background-size: 100% 1.5px; color: var(--accent); text-decoration: none; }
+
+/* Work and education as a timeline */
+main > .item > div:last-child {
+  position: relative; border-left: 2px solid var(--line); padding-left: 20px; padding-bottom: 6px;
+}
+main > .item > div:last-child::before {
+  content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
+}
+main > .item { padding: 0; }
+main > .item > .when { padding-top: 4px; }
+.item .item > div:last-child { border: 0; padding-left: 0; }
+.item .item > div:last-child::before { content: none; }
+
+/* Buttons */
+.btn { transition: transform .15s, box-shadow .15s, opacity .15s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(0 0 0 / .25); opacity: 1; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #10161f; font-weight: 600; }
+
+/* Cards: accent glow on hover */
+.tile:hover, .quotes blockquote:hover { border-color: var(--accent); }
+.quotes blockquote { border-left-color: var(--accent); transition: border-color .2s, transform .2s; }
+.quotes blockquote:hover { transform: translateY(-2px); }
+
+/* Scroll-in animation (added by site.js) */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Motion off for people who ask for less */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .photo img, .btn, .quotes blockquote, .tabs a { transition: none; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  main { padding: 0 16px 48px; }
+  .tabs { margin: 0 -16px 24px; padding: 0 8px; }
+  .tabs a { padding: 12px 10px; }
+  header { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .photo { width: min(240px, 70vw); max-width: none; margin-left: 4px; }
+  h1 { margin-top: 0; }
+  .about p { font-size: 16px; }
+  main > .item { grid-template-columns: minmax(0, 1fr); }
+  main > .item > .when { padding: 0 0 2px 22px; }
+  .item .item { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 8px; }
+  .buttons { flex-direction: column; align-items: stretch; }
+  .btn { text-align: center; }
+  .quotes { columns: 1; }
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .books { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 18px 14px; }
+  .reads .by { display: block; margin: 2px 0 0; }
+  body { background-attachment: scroll; }
+}
+@media (max-width: 640px) {
+  .tabs { justify-content: space-between; padding: 0 4px; }
+  .tabs a { padding: 12px 6px; font-size: 14px; }
+  .photo { width: min(200px, 60vw); }
+}

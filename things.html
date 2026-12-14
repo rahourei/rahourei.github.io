@@ -7,7 +7,7 @@
   <meta name="claude:search" content="Quotes tab of a minimal personal homepage: a list of favourite quotes and personal sayings in English and Hindi, some with attributions.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <main>
@@ -108,9 +108,9 @@
 
   <footer>© 2026 Mukul</footer>
 </main>
-<script>for(const a of document.querySelectorAll('a[href^="http"]'))if(a.host!==location.host){a.target="_blank";a.rel="noopener"}</script>
 <script>{const box=document.getElementById('quotes');
 const shuffle=()=>{const q=[...box.children];for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}q.forEach(x=>box.appendChild(x))};
 shuffle();document.getElementById('shuffle').addEventListener('click',shuffle)}</script>
+<script src="site.js?v=1"></script>
 </body>
 </html>
