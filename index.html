@@ -7,7 +7,7 @@
   <meta name="claude:search" content="A minimal, text-forward personal homepage with a photo, short bio, work history, education, a blog list and ways to get in touch by email or by booking a meeting. Simple black-on-white style in the spirit of an academic or engineer's homepage.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <main>
@@ -91,15 +91,36 @@
 
   <!-- ===== CONTACT ===== -->
   <h2 id="contact">Say hi</h2>
-  <p>I'm always happy to chat about EVs, building products, or anything on this page. Drop me an email.</p>
+  <p>I'm always happy to chat about EVs, building products, or anything on this page. Drop me an email or set up a meeting.</p>
   <div class="buttons">
-    <a hidden class="btn primary" href="https://cal.com/YOUR-USERNAME" target="_blank" rel="noopener">Book a meeting</a>
     <a class="btn primary" href="mailto:ramukul7@gmail.com">Email me</a>
+    <button class="btn" id="meet-toggle" type="button" aria-expanded="false" aria-controls="meet">Set up a meeting</button>
   </div>
   <p class="note" style="margin-top:12px">Email: ramukul7@gmail.com</p>
+
+  <!-- ===== MEETING REQUEST: opens from the "Set up a meeting" button. The code is in meeting.js ===== -->
+  <form id="meet" class="meet" hidden>
+    <label>Your name <input name="name" autocomplete="name" maxlength="80" required></label>
+    <label>What's it about? <input name="topic" maxlength="120" placeholder="EVs, batteries, anything" required></label>
+    <label>Date and time (your local time) <input name="start" type="datetime-local" required></label>
+    <label>How long?
+      <select name="minutes">
+        <option value="15">15 minutes</option>
+        <option value="30" selected>30 minutes</option>
+        <option value="60">1 hour</option>
+      </select>
+    </label>
+    <p class="note" id="meet-ist" aria-live="polite">I'm in India (IST). Pick a time to see what it is for me.</p>
+    <div class="buttons">
+      <button class="btn primary" name="via" value="google">Invite me on Google Calendar</button>
+      <button class="btn" name="via" value="email">Ask by email instead</button>
+    </div>
+    <p class="note">Either way, you get to check it and press send. The time is fixed once I accept or reply.</p>
+  </form>
 
   <footer>© 2026 Mukul</footer>
 </main>
 <script src="site.js?v=1"></script>
+<script src="meeting.js?v=1"></script>
 </body>
 </html>
