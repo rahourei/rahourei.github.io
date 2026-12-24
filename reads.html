@@ -7,7 +7,7 @@
   <meta name="claude:search" content="Library tab of a minimal personal homepage: grouped lists of favourite essays and articles, podcast episodes, YouTube videos and shows, each linking out.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <main>
@@ -22,11 +22,12 @@
   <h1 style="margin-top:28px">Library</h1>
   <p class="tagline">Essays, podcasts and videos I keep coming back to.</p>
   <p class="jump"><a href="#read">Read</a> · <a href="#listen">Listen</a> · <a href="#watch">Watch</a></p>
+  <label class="show-all" hidden><input type="checkbox" id="show-all" autocomplete="off"> Show all</label>
 
-  <!-- ===== READ. To add an article, copy one <li> line into the right group. ===== -->
+  <!-- ===== READ. Each group shows 3 random items. To add an article, copy one <li> line into the right group. ===== -->
   <h2 id="read">Read</h2>
     <h3>Paul Graham</h3>
-    <ul class="reads">
+    <ul class="reads" data-pick="3">
       <li><a href="https://paulgraham.com/greatwork.html" target="_blank" rel="noopener">How to Do Great Work</a> <span class="by">Paul Graham</span><p>A long essay on choosing what to work on, following your curiosity, and the habits behind exceptional work.</p></li>
       <li><a href="http://www.paulgraham.com/makersschedule.html" target="_blank" rel="noopener">Maker&#x27;s Schedule, Manager&#x27;s Schedule</a> <span class="by">Paul Graham</span></li>
       <li><a href="https://www.paulgraham.com/top.html" target="_blank" rel="noopener">The Top Idea in Your Mind</a> <span class="by">Paul Graham</span></li>
@@ -34,29 +35,66 @@
       <li><a href="https://paulgraham.com/fh.html" target="_blank" rel="noopener">Haters</a> <span class="by">Paul Graham</span></li>
     </ul>
     <h3>Productivity</h3>
-    <ul class="reads">
+    <ul class="reads" data-pick="3">
       <li><a href="https://blog.samaltman.com/productivity" target="_blank" rel="noopener">Productivity</a> <span class="by">Sam Altman</span></li>
       <li><a href="https://a16z.com/2020/09/07/marc-andreessen-on-productivity-scheduling-reading-habits-work-and-more/" target="_blank" rel="noopener">Marc Andreessen on Productivity, Scheduling, Reading Habits, Work, and More</a> <span class="by">a16z</span></li>
     </ul>
     <h3>Leadership and careers</h3>
-    <ul class="reads">
+    <ul class="reads" data-pick="3">
       <li><a href="https://hbr.org/2025/11/the-hidden-beliefs-that-hold-leaders-back" target="_blank" rel="noopener">The Hidden Beliefs That Hold Leaders Back</a> <span class="by">Muriel M. Wilkins, HBR</span></li>
       <li><a href="https://www.forbes.com/sites/markmurphy/2024/09/26/how-to-assess-the-leadership-style-of-a-potential-boss/" target="_blank" rel="noopener">How to Assess the Leadership Style of a Potential Boss</a> <span class="by">Mark Murphy, Forbes</span></li>
     </ul>
     <h3>Writing and reading</h3>
-    <ul class="reads">
+    <ul class="reads" data-pick="3">
       <li><a href="https://www.goodreads.com/author_blog_posts/8931381-the-day-you-became-a-better-writer-2nd-look" target="_blank" rel="noopener">The Day You Became a Better Writer</a> <span class="by">Scott Adams</span><p>Short, practical rules for clear, persuasive writing.</p></li>
       <li><a href="https://www.linkedin.com/pulse/journey-1000-books-tej-vohra-zkloc" target="_blank" rel="noopener">Journey to a 1000 Books</a> <span class="by">Tej Vohra, LinkedIn</span></li>
     </ul>
     <h3>Blogs I follow</h3>
-    <ul class="reads">
+    <ul class="reads" data-pick="3">
       <li><a href="https://waitbutwhy.com/" target="_blank" rel="noopener">Wait But Why</a> <span class="by">Tim Urban</span><p>Long-form, stick-figure-illustrated posts about almost everything.</p></li>
+    </ul>
+    <h3>Poems</h3>
+    <ul class="reads" data-pick="3">
+      <li><details class="poem"><summary>If— <span class="by">Rudyard Kipling</span></summary>
+    <p>If you can keep your head when all about you<br>
+      Are losing theirs and blaming it on you,<br>
+      If you can trust yourself when all men doubt you,<br>
+      But make allowance for their doubting too;<br>
+      If you can wait and not be tired by waiting,<br>
+      Or being lied about, don’t deal in lies,<br>
+      Or being hated, don’t give way to hating,<br>
+      And yet don’t look too good, nor talk too wise:</p>
+    <p>If you can dream—and not make dreams your master;<br>
+      If you can think—and not make thoughts your aim;<br>
+      If you can meet with Triumph and Disaster<br>
+      And treat those two impostors just the same;<br>
+      If you can bear to hear the truth you’ve spoken<br>
+      Twisted by knaves to make a trap for fools,<br>
+      Or watch the things you gave your life to, broken,<br>
+      And stoop and build ’em up with worn-out tools:</p>
+    <p>If you can make one heap of all your winnings<br>
+      And risk it on one turn of pitch-and-toss,<br>
+      And lose, and start again at your beginnings<br>
+      And never breathe a word about your loss;<br>
+      If you can force your heart and nerve and sinew<br>
+      To serve your turn long after they are gone,<br>
+      And so hold on when there is nothing in you<br>
+      Except the Will which says to them: ‘Hold on!’</p>
+    <p>If you can talk with crowds and keep your virtue,<br>
+      Or walk with Kings—nor lose the common touch,<br>
+      If neither foes nor loving friends can hurt you,<br>
+      If all men count with you, but none too much;<br>
+      If you can fill the unforgiving minute<br>
+      With sixty seconds’ worth of distance run,<br>
+      Yours is the Earth and everything that’s in it,<br>
+      And—which is more—you’ll be a Man, my son!</p>
+      </details></li>
     </ul>
 
   <!-- ===== LISTEN (podcasts) ===== -->
   <h2 id="listen">Listen</h2>
     <h3>Mindset, health and performance</h3>
-    <ul class="reads">
+    <ul class="reads" data-pick="3">
       <li><a href="https://open.spotify.com/episode/3WXafxuJS11IvovMQj6mSK" target="_blank" rel="noopener">#444: Hugh Jackman on Best Decisions, Daily Routines, the 85% Rule and more</a> <span class="by">The Tim Ferriss Show</span></li>
       <li><a href="https://open.spotify.com/episode/3JJzBFNQwsEG5v4CYMOF63" target="_blank" rel="noopener">Ep 37: Tony Robbins on Morning Routines, Peak Performance, and Mastering Money</a> <span class="by">The Tim Ferriss Show</span></li>
       <li><a href="https://open.spotify.com/episode/1yTaZvBKLTwVQHcNTvZ19i" target="_blank" rel="noopener">Ep 38: Tony Robbins (Part 2) on Morning Routines, Peak Performance, and Mastering Money</a> <span class="by">The Tim Ferriss Show</span></li>
@@ -68,7 +106,7 @@
       <li><a href="https://open.spotify.com/episode/2iA37tmhGV85IT5fyw0VbI" target="_blank" rel="noopener">Adam Grant: Think Again</a> <span class="by">Good Life Project</span></li>
     </ul>
     <h3>Business, money and building</h3>
-    <ul class="reads">
+    <ul class="reads" data-pick="3">
       <li><a href="https://open.spotify.com/episode/1Qehb3ErsJf2nHroUI61Hp" target="_blank" rel="noopener">#97: The Evolutionary Angel, Naval Ravikant</a> <span class="by">The Tim Ferriss Show</span></li>
       <li><a href="https://open.spotify.com/episode/3ijkVfaht5kcFPvHcCbYYD?t=7913" target="_blank" rel="noopener">#1309: Naval Ravikant (my favourite part starts at 2:11:53)</a> <span class="by">The Joe Rogan Experience</span></li>
       <li><a href="https://open.spotify.com/episode/3EhssbgUynBeaJfc7lhQ4X" target="_blank" rel="noopener">#576: Morgan Housel on The Psychology of Money</a> <span class="by">The Tim Ferriss Show</span></li>
@@ -80,7 +118,7 @@
       <li><a href="https://open.spotify.com/episode/3nnwAJMDPJmfQA5yxKxa3i" target="_blank" rel="noopener">#715: Chris Beresford-Hill, A Master Ad Man on Coming Up with Great Ideas</a> <span class="by">The Tim Ferriss Show</span></li>
     </ul>
     <h3>Creativity, history and life</h3>
-    <ul class="reads">
+    <ul class="reads" data-pick="3">
       <li><a href="https://open.spotify.com/episode/5MrMCSbPrz3jQLGFKpqnIH" target="_blank" rel="noopener">#639: Todd McFarlane on Iconic Art and Meeting Every Deadline</a> <span class="by">The Tim Ferriss Show</span></li>
       <li><a href="https://open.spotify.com/episode/2HzqX0gew3DOodEptTjlv9" target="_blank" rel="noopener">#544: How to Design a Life, Debbie Millman</a> <span class="by">The Tim Ferriss Show</span></li>
       <li><a href="https://open.spotify.com/episode/6DY2zCsR6GSJXqAn80Y0PG" target="_blank" rel="noopener">#386: Ken Burns on Creative Process and the Long Game</a> <span class="by">The Tim Ferriss Show</span></li>
@@ -90,7 +128,7 @@
       <li><a href="https://open.spotify.com/episode/65Q2Wx9q4H1zn0tvM824bt" target="_blank" rel="noopener">#784: Dr. Becky Kennedy on Raising Resilient Kids</a> <span class="by">The Tim Ferriss Show</span></li>
     </ul>
     <h3>Sport</h3>
-    <ul class="reads">
+    <ul class="reads" data-pick="3">
       <li><a href="https://open.spotify.com/episode/5EsrpxCQYqKbfX1wAhdkk8" target="_blank" rel="noopener">Virat Kohli: Rising From the Ashes</a> <span class="by">Let There Be Sport</span></li>
       <li><a href="https://open.spotify.com/episode/6xZhfWewKnaTb57wdnJnFF" target="_blank" rel="noopener">Jasprit Bumrah: The Rise, Challenges and Cricketing Journey of the Yorker King</a> <span class="by">Express Conversations</span></li>
     </ul>
@@ -98,19 +136,20 @@
   <!-- ===== WATCH. For a YouTube video, copy a <div class="video"> block and change the video id. ===== -->
   <h2 id="watch">Watch</h2>
     <h3>Videos</h3>
-    <div class="videos">
+    <div class="videos" data-pick="3">
       <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/BjZXRs6fAkA" title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
       <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/bt90VCye6Vk" title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
       <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/ySxrZbcTU_A" title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     </div>
     <h3>Shows</h3>
-    <ul class="reads">
+    <ul class="reads" data-pick="3">
       <li><a href="https://www.netflix.com/in/title/80220000" target="_blank" rel="noopener">Derren Brown: The Push</a> <span class="by">Netflix</span></li>
       <li><a href="https://www.netflix.com/in/title/80134420" target="_blank" rel="noopener">Derren Brown: Miracle</a> <span class="by">Netflix</span></li>
     </ul>
 
   <footer>© 2026 Mukul</footer>
 </main>
+<script src="pick.js?v=1"></script>
 <script src="site.js?v=1"></script>
 </body>
 </html>

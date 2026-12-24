@@ -7,7 +7,7 @@
   <meta name="claude:search" content="Quotes tab of a minimal personal homepage: a list of favourite quotes and personal sayings in English and Hindi, some with attributions.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <main>
@@ -23,43 +23,10 @@
   <h1 style="margin-top:28px">Quotes</h1>
   <p class="tagline">Lines I keep coming back to. Some are mine, some I picked up along the way.</p>
 
+  <label class="show-all" hidden><input type="checkbox" id="show-all" autocomplete="off"> Show all</label>
+
   <!-- ===== QUOTES. The page shows 3 of these at random. Copy a <blockquote> block to add one. <cite> is who said it (leave it out if no one). ===== -->
-  <div class="quotes" id="quotes">
-  <blockquote class="poem">
-    <p>If you can keep your head when all about you<br>
-      Are losing theirs and blaming it on you,<br>
-      If you can trust yourself when all men doubt you,<br>
-      But make allowance for their doubting too;<br>
-      If you can wait and not be tired by waiting,<br>
-      Or being lied about, don’t deal in lies,<br>
-      Or being hated, don’t give way to hating,<br>
-      And yet don’t look too good, nor talk too wise:</p>
-    <p>If you can dream—and not make dreams your master;<br>
-      If you can think—and not make thoughts your aim;<br>
-      If you can meet with Triumph and Disaster<br>
-      And treat those two impostors just the same;<br>
-      If you can bear to hear the truth you’ve spoken<br>
-      Twisted by knaves to make a trap for fools,<br>
-      Or watch the things you gave your life to, broken,<br>
-      And stoop and build ’em up with worn-out tools:</p>
-    <p>If you can make one heap of all your winnings<br>
-      And risk it on one turn of pitch-and-toss,<br>
-      And lose, and start again at your beginnings<br>
-      And never breathe a word about your loss;<br>
-      If you can force your heart and nerve and sinew<br>
-      To serve your turn long after they are gone,<br>
-      And so hold on when there is nothing in you<br>
-      Except the Will which says to them: ‘Hold on!’</p>
-    <p>If you can talk with crowds and keep your virtue,<br>
-      Or walk with Kings—nor lose the common touch,<br>
-      If neither foes nor loving friends can hurt you,<br>
-      If all men count with you, but none too much;<br>
-      If you can fill the unforgiving minute<br>
-      With sixty seconds’ worth of distance run,<br>
-      Yours is the Earth and everything that’s in it,<br>
-      And—which is more—you’ll be a Man, my son!</p>
-    <cite>Rudyard Kipling, “If—”</cite>
-  </blockquote>
+  <div class="quotes" id="quotes" data-pick="3">
   <blockquote>
     <p>Apne sapno ko tu kar itna buland<br>
       Na dar tu kisi ko batane se<br>
@@ -143,25 +110,7 @@
 
   <footer>© 2026 Mukul</footer>
 </main>
-<script>
-// Show 3 random quotes on every visit. The Shuffle button swaps in 3 different ones.
-{
-  const SHOW = 3;
-  const box = document.getElementById('quotes');
-  const all = [...box.children];
-  let shown = [];
-  const pick = () => {
-    const pool = all.filter(q => !shown.includes(q));
-    shown = [];
-    while (shown.length < SHOW && pool.length)
-      shown.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-    all.forEach(q => { q.hidden = !shown.includes(q); });
-    box.prepend(...shown);
-  };
-  pick();
-  document.getElementById('shuffle').addEventListener('click', pick);
-}
-</script>
+<script src="pick.js?v=1"></script>
 <script src="site.js?v=1"></script>
 </body>
 </html>

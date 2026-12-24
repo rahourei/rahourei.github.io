@@ -296,7 +296,16 @@ main h3 { font-size: 17px; margin: 26px 0 0; color: var(--accent); font-weight: 
 .video { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
 .video iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-.quotes blockquote.poem p { font-size: 15px; line-height: 1.55; margin-bottom: 14px; }
+.poem summary { cursor: pointer; font-size: 17px; font-weight: 600; color: var(--link); }
+.poem p { margin: 14px 0 0; font-size: 16px; line-height: 1.6; font-style: italic; }
+
+/* Show all: a faint checkbox on Quotes and Library */
+.show-all { display: flex; align-items: center; gap: 7px; width: fit-content; margin: 14px 0 0 auto; padding: 6px 0; color: var(--muted); font: 14px system-ui, sans-serif; cursor: pointer; opacity: .5; transition: opacity .2s; }
+.show-all:hover, .show-all:focus-within { opacity: 1; }
+.show-all input { margin: 0; accent-color: var(--muted); }
+.show-all + .quotes { margin-top: 12px; }
+.quotes.all { display: block; columns: 3 260px; column-gap: 28px; }
+.quotes.all blockquote { break-inside: avoid; margin-bottom: 28px; }
 
 
 /* Meeting request form (Home, under the email) */
