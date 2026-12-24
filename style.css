@@ -123,15 +123,15 @@ blockquote cite::before { content: "— "; }
 header { align-items: flex-start; }
 @media (max-width: 560px) { .photo { width: 100%; max-width: 320px; } }
 
-/* Quote tiles (shuffled on every visit) */
+/* Quote tiles (3 random ones on every visit) */
 body.wide main { max-width: 1080px; }
-.quotes { columns: 3 260px; column-gap: 16px; margin-top: 24px; }
-.quotes blockquote { break-inside: avoid; margin: 0 0 16px; padding: 18px 18px 14px; border: 1px solid var(--line); border-left: 3px solid var(--link); border-radius: 10px; }
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: start; margin-top: 24px; }
+.quotes blockquote { margin: 0 0 16px; padding: 18px 18px 14px; border: 1px solid var(--line); border-left: 3px solid var(--link); border-radius: 10px; }
 .quotes blockquote p { font-size: 17px; line-height: 1.5; }
 #shuffle { cursor: pointer; background: none; }
 /* More breathing room for quote tiles */
-.quotes { column-gap: 28px; margin-top: 36px; }
-.quotes blockquote { margin: 0 0 28px; padding: 26px 26px 22px; }
+.quotes { gap: 28px; margin: 36px 0 28px; }
+.quotes blockquote { margin: 0; padding: 26px 26px 22px; }
 .quotes blockquote p { line-height: 1.65; margin-bottom: 12px; }
 
 /* Interesting reads */
@@ -275,7 +275,6 @@ main > .item > .when { padding-top: 4px; }
   .item .item { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 8px; }
   .buttons { flex-direction: column; align-items: stretch; }
   .btn { text-align: center; }
-  .quotes { columns: 1; }
   .tiles { grid-template-columns: minmax(0, 1fr); }
   .books { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 18px 14px; }
   .reads .by { display: block; margin: 2px 0 0; }
