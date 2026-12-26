@@ -324,3 +324,18 @@ button.btn.primary { background: var(--accent); }
 }
 .meet .note, .meet .buttons { grid-column: 1 / -1; margin: 0; }
 @media (max-width: 640px) { .meet { grid-template-columns: minmax(0, 1fr); padding: 16px; } }
+
+/* Outside work: interests with small line drawings (Home) */
+#outside { scroll-margin-top: 64px; }
+main ul.hobbies { list-style: none; padding: 0; margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 44px; }
+main ul.hobbies li { display: flex; gap: 20px; align-items: center; margin: 0; }
+.hobbies svg { flex: none; width: 96px; height: 74px; fill: none; stroke: var(--link); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hobbies svg .a { stroke: var(--accent); }
+.hobbies svg .f { fill: var(--link); }
+.hobbies h3 { margin: 0 0 2px; font-size: 18px; color: var(--ink); }
+.hobbies p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+@media (max-width: 640px) {
+  main ul.hobbies { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  main ul.hobbies li { gap: 16px; }
+  .hobbies svg { width: 76px; height: 59px; }
+}
