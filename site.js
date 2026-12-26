@@ -5,7 +5,7 @@ for (const a of document.querySelectorAll('a[href^="http"]'))
 
 // 2) Gentle fade-in as things scroll into view (off when the visitor prefers less motion).
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const els = document.querySelectorAll('main > h2, main > .item, .about p, .tile, .quotes blockquote, .book, .reads li, .posts li');
+  const els = document.querySelectorAll('main > h2, main > .item, .about p, .tile, .quotes blockquote, .book, .reads li, .posts li, .hobbies li');
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -40px 0px' });
